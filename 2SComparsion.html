@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Compare Two Strings</h2>
+
+  String 1: <input id="s1">
+  String 2: <input id="s2">
+
+  <h3>1. Mathematical operator</h3>
+  <button onclick="mathOperator()">Check</button>
+  <p id="r1"></p>
+
+  <h3>2. Strict equality (===)</h3>
+  <button onclick="strictEqual()">Check</button>
+  <p id="r2"></p>
+
+  <h3>3. match()</h3>
+  <button onclick="useMatch()">Check</button>
+  <p id="r3"></p>
+
+  <h3>4. matchAll()</h3>
+  <button onclick="useMatchAll()">Check</button>
+  <p id="r4"></p>
+
+  <script>
+    function mathOperator() {
+      var a = document.getElementById("s1").value;
+      var b = document.getElementById("s2").value;
+      document.getElementById("r1").innerText = "String 1 > String 2: " + (a > b);
+    }
+
+    function strictEqual() {
+      var a = document.getElementById("s1").value;
+      var b = document.getElementById("s2").value;
+      document.getElementById("r2").innerText = "Equal: " + (a === b);
+    }
+
+    function useMatch() {
+      var a = document.getElementById("s1").value;
+      var b = document.getElementById("s2").value;
+      var result = a.match(b);
+      document.getElementById("r3").innerText = "Result: " + result;
+    }
+
+    function useMatchAll() {
+      var a = document.getElementById("s1").value;
+      var b = document.getElementById("s2").value;
+      var result = [...a.matchAll(new RegExp(b, "g"))];
+      document.getElementById("r4").innerText = "Total matches: " + result.length;
+    }
+  </script>
+</body>
+</html>

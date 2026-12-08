@@ -1,0 +1,41 @@
+<html>
+<body>
+  <h2>Countdown Timer</h2>
+  <input type="datetime-local" id="date">
+  <button onclick="start()">Start</button>
+  <h3 id="result"></h3>
+
+  <script>
+    var t;
+
+    function start() {
+      clearInterval(t);
+
+      var value = document.getElementById("date").value;
+      if (value === "") {
+        document.getElementById("result").innerHTML = "Please pick a date and time.";
+        return;
+      }
+
+      var target = new Date(value).getTime();
+
+      t = setInterval(function () {
+        var diff = target - new Date().getTime();
+
+        if (diff <= 0) {
+          clearInterval(t);
+          document.getElementById("result").innerHTML = "Time is over!";
+          return;
+        }
+
+        var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var h = Math.floor(diff / (1000 * 60 * 60) % 24);
+        var m = Math.floor(diff / (1000 * 60) % 60);
+        var s = Math.floor(diff / 1000 % 60);
+
+        document.getElementById("result").innerHTML = d + "d " + h + "h " + m + "m " + s + "s";
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

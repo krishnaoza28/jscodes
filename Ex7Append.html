@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Array Objects</h1>
+
+Enter object fields:
+<input id="fields" placeholder="Enter fields separated by spaces">
+<button onclick="submitData()">Submit</button>
+<p id="r1"></p>
+
+<h2>Enter Values in Array Object</h2>
+
+Enter values:
+<input id="values" placeholder="Enter values separated by spaces">
+<button onclick="addValues()">Add</button>
+<p id="r2"></p>
+
+<h2>Check if Object is an Array</h2>
+<button onclick="checkArray()">Check</button>
+<p id="r3"></p>
+
+<script>
+
+let obj = {};
+let arr = [];
+
+function submitData() {
+    let fields = document.getElementById("fields").value.trim().split(/\s+/);
+
+    obj = {};
+
+    fields.forEach(k => obj[k] = "");
+
+    document.getElementById("r1").innerHTML =
+        "Array Object : " + fields.join(", ");
+}
+
+function addValues() {
+    let fields = document.getElementById("fields").value.trim().split(/\s+/);
+    let values = document.getElementById("values").value.trim().split(/\s+/);
+
+    obj = {};
+
+    fields.forEach((k, i) => obj[k] = values[i] || "");
+
+    arr.push(obj);
+
+    document.getElementById("r2").innerHTML =
+        "Array Object : " + Object.entries(obj)
+        .map(([k,v]) => k + " : " + v).join(", ");
+}
+
+function checkArray() {
+    document.getElementById("r3").innerHTML =
+        "Is Object an Array? " + Array.isArray(obj) +
+        "<br>Is arr an Array? " + Array.isArray(arr);
+}
+
+</script>
+
+</body>
+</html>

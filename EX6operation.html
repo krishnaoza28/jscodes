@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+Enter array elements:
+<input id="arr" value="c o r">
+<button onclick="display()">Display</button>
+<p id="r1" style="color:red"></p>
+
+<h2>Remove Specific Element from Array</h2>
+<input id="remove" value="o">
+<button onclick="removeElement()">Remove</button>
+<p id="r2" style="color:red"></p>
+
+<h2>Check if Element Present in Array</h2>
+<input id="check" value="c">
+<button onclick="checkElement()">Check</button>
+<p id="r3" style="color:red"></p>
+
+<h2>Empty Array</h2>
+<button onclick="emptyArray()">Empty Array</button>
+<p id="r4" style="color:red"></p>
+
+<script>
+let a = [];
+
+function display() {
+    a = document.getElementById("arr").value.split(" ");
+    document.getElementById("r1").innerHTML = "Given array is : [" + a + "]";
+}
+
+function removeElement() {
+    let x = document.getElementById("remove").value;
+    a.splice(a.indexOf(x), 1);
+    document.getElementById("r2").innerHTML = "New array is : [" + a + "]";
+}
+
+function checkElement() {
+    let x = document.getElementById("check").value;
+    let i = a.indexOf(x);
+
+    document.getElementById("r3").innerHTML =
+        i >= 0 ? "Element is present at index : " + i : "Element not found";
+}
+
+function emptyArray() {
+    a = [];
+    document.getElementById("r4").innerHTML = "Array is empty: [" + a + "]";
+}
+</script>
+
+</body>
+</html>
